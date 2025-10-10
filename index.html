@@ -3,162 +3,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Protocolul C.A.L. (Chrome Aegis Logic) - PoC Final</title>
+    <title>CRONOS RESCRIS: INGINERIA SPAȚIU-TIMPULUI (FINAL V10)</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 10px; background-color: #f4f4f9; color: #333; }
-        .container { max-width: 450px; margin: auto; background: white; padding: 15px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
-        h3 { color: #2196F3; border-bottom: 2px solid #eee; padding-bottom: 5px; font-size: 1.1em; }
-        input[type="number"] { width: 95%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
-        button { width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; margin-bottom: 8px; }
-        button:hover { background-color: #45a049; }
-        .status-box { padding: 10px; border-radius: 4px; margin-top: 15px; border-left: 5px solid; font-weight: bold; }
-        .status-coerent { border-color: #2196F3; background-color: #e3f2fd; color: #2196F3; }
-        .status-decalaj { border-color: #f44336; background-color: #ffebee; color: #f44336; }
-        .decalaj-value { font-size: 0.8em; margin-top: 5px; font-weight: normal; color: #555; }
-        .operator-step { margin-top: 5px; padding: 3px; border-bottom: 1px dotted #ccc; font-size: 0.75em; color: #666; }
+        /* STILUL COSMIC NEON DE BAZĂ */
+        body {
+            background-color: #0d0d1a;
+            color: #d1e8ff;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Ascunde/Afișează elemente la timp */
+        .hide-initial { opacity: 0 !important; height: 0; margin: 0; padding: 0; pointer-events: none; }
+        
+        /* Containerul pentru butoane/textul inițial */
+        .container {
+            max-width: 90%;
+            padding: 20px;
+            border: 2px solid #ff3366; 
+            box-shadow: 0 0 30px #ff3366;
+            border-radius: 15px;
+            background: rgba(0, 0, 10, 0.6);
+            transition: all 0.5s ease;
+            position: relative; 
+            z-index: 20;
+        }
+
+        .buttons button {
+            background-color: #ff3366; 
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ff3366;
+        }
+
+        /* ZONA DE AFISARE VIZUALA (Fundalul dinamic) */
+        #display-area {
+            position: absolute; 
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #0d0d1a;
+            z-index: 10;
+        }
+
+        /* -------------------------------------- */
+        /* STRATUL 1: MII DE PIXELI (Viteză și Densitate) */
+        /* -------------------------------------- */
+        #star-field-container {
+            position: absolute;
+            width: 100%; height: 100%;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            opacity: 0.5;
+            transition: opacity 0.1s; /* Pentru schimbări rapide de culoare */
+        }
+        
+        /* Animație pentru mișcarea cosmică */
+        @keyframes star-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-300px, 300px); } 
+        }
+
+        /* -------------------------------------- */
+        /* STRATUL 2: GEOMETRII CUANTICE (Ciocniri) */
+        /* -------------------------------------- */
+        #geometries-container {
+            position: absolute;
+            width: 80vh; height: 80vh;
+            border-radius: 50%;
+            transform-style: preserve-3d;
+            animation: rotate-geometry 1s linear infinite; 
+            z-index: 12;
+        }
+
+        @keyframes rotate-geometry {
+            from { transform: rotateY(0deg) rotateX(0deg); }
+            to { transform: rotateY(360deg) rotateX(360deg); }
+        }
+
+        /* Segmentul individual care se ciocnește/pulsează */
+        .segment {
+            width: 100px; height: 5px;
+            position: absolute;
+            box-shadow: 0 0 10px currentColor;
+            animation: segment-pulse 0.1s infinite alternate; 
+        }
+        
+        @keyframes segment-pulse {
+            0% { transform: scaleX(1); }
+            100% { transform: scaleX(1.5); }
+        }
+
+        /* -------------------------------------- */
+        /* STRATUL 3: INELE OPERATORI (Controlul) */
+        /* -------------------------------------- */
+        #control-center {
+            position: absolute;
+            z-index: 15;
+        }
+        
+        .ring {
+            position: absolute;
+            border: 1px dashed #4df4ff;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: ring-rotate var(--speed) linear infinite;
+            transition: opacity 0.1s; /* Pentru efectul de clipire */
+        }
+
+        .center-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background-color: #aaffaa;
+            box-shadow: 0 0 20px #aaffaa;
+            position: absolute;
+            z-index: 16;
+        }
+
+        @keyframes ring-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* MESAJUL FINAL */
+        #result-message {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out; 
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #aaffaa; 
+            text-shadow: 0 0 10px #aaffaa, 0 0 20px #4df4ff; 
+            position: absolute;
+            z-index: 100; 
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h3>Protocolul C.A.L. (Logică $\mathbb{O}_1 \to \mathbb{O}_{22}$)</h3>
-    <p style="font-size: 0.8em;">Demonstrarea **Coerenței Absolute** prin lanțul Operatorilor-Carte:</p>
-    <input type="number" id="parolaInput" placeholder="Exemplu: 880 (Coerent) sau alt număr...">
-    <button onclick="valideazaCoerenta()">1. Validează Coerența (Rulează Fluxul C.A.L.)</button>
-    <div id="statusBox" class="status-box">
-        <div id="mainStatus">Așteaptă introducerea parolei...</div>
-        <div id="decalajValue" class="decalaj-value"></div>
+    <div id="display-area">
+        <div id="star-field-container"></div>
+        <div id="geometries-container"></div>
+        <div id="control-center">
+             </div>
+        <p id="result-message"></p>
     </div>
-    <div id="operatorSteps" style="margin-top: 15px;">
-        <p style="font-weight: bold; color: #333; font-size: 0.85em;">Flux de Lucru al Operatorilor Cheie:</p>
+
+    <div class="container" id="main-container">
+        <h1 id="title-text">Q-RESONANCE: FUZIUNEA DUALĂ</h1>
+        <p id="subtitle-text">Viziunea **Cronos RESCRIS** transpusă în Ingineria Spațiu-Timpului.</p>
+        <p id="prompt-text" style="font-size: 1.5em; color: #4df4ff;">ACCEPTAȚI CALIBRAREA SPAȚIU-TIMPULUI (YES/NO)?</p>
+
+        <div class="buttons" id="buttons-area">
+            <button onclick="handleFusion('yes')">YES</button>
+            <button onclick="handleFusion('no')">NO</button>
+        </div>
     </div>
-    <button id="hashButton" style="background-color: #3f51b5; display:none;" onclick="afiseazaHash()">2. Afișează Hash $\Psi_C$ (Poarta $\mathbb{O}_{22}$)</button>
-    <div id="hashOutput" class="decalaj-value" style="margin-top: 5px; word-break: break-all;"></div>
-</div>
 
-<script>
-    const CONSTANTA_FUNDAMENTALA = Math.sqrt(0.1) + 1 + Math.sqrt(5); 
-    const PRAG_COERENTA = 0.005; 
-    let ultima_evaluare = null; 
-    let flow_log = [];
+    <script>
+        const DURATION = 30000; 
+        const STAR_COUNT = 2000;
+        const GEOMETRY_COUNT = 15;
+        const RING_COUNT = 9;
+        const COLORS = ['#ff3366', '#4df4ff', '#aaffaa', '#ffff33', '#ff66b2']; // 5 culori neon
 
-    function logFlow(operator, descriere, valoare) {
-        flow_log.push({ operator, descriere, valoare });
-    }
-
-    function operatorO1(parola) {
-        if (parola <= 0) return { factor: 0 };
-        const val_nucleu = Math.log10(parola) * CONSTANTA_FUNDAMENTALA;
-        logFlow('O₁', 'Valoare Nucleu', val_nucleu.toFixed(6));
-        return { factor: val_nucleu };
-    }
-
-    function operatorO7(input_O1) {
-        const val_stabilizata = Math.pow(input_O1.factor, 1/7);
-        logFlow('O₇', 'Filtrare Stabilitate', val_stabilizata.toFixed(6));
-        return val_stabilizata;
-    }
-
-    function operatorO3(val_stabilizata) {
-        const oglindire_simetrica = val_stabilizata * Math.PI;
-        logFlow('O₃', 'Oglindire Simetrică', oglindire_simetrica.toFixed(6));
-        return oglindire_simetrica;
-    }
-
-    function operatorO8(oglindire_simetrica) {
-        const secventa_oglinda_a = oglindire_simetrica % 4;
-        const secventa_oglinda_b = oglindire_simetrica % 8;
-        const val_filtrata = secventa_oglinda_a + secventa_oglinda_b; 
-        logFlow('O₈', 'Filtrare Duală', val_filtrata.toFixed(6));
-        return val_filtrata;
-    }
-
-    function operatorO333(val_filtrata) {
-        const CONSTANTA_COERENTA_INTRINSECA = Math.PI + Math.E; 
-        const decalaj_logic_brut = Math.abs(CONSTANTA_COERENTA_INTRINSECA - val_filtrata);
-        const decalaj_normalizat = decalaj_logic_brut / CONSTANTA_COERENTA_INTRINSECA;
-
-        const isCoerent = decalaj_normalizat < PRAG_COERENTA;
-        logFlow('O₃₃₃', 'Decalaj Logic Ierarhic', decalaj_normalizat.toFixed(6));
-        return { isCoerent: isCoerent, decalaj: decalaj_normalizat };
-    }
-
-    function operatorO22(isCoerent, decalaj) {
-        if (isCoerent) {
-            const hash_psi_c = Math.pow(1 / decalaj, 1/22);
-            return { status: "ACCES COERENT: LOGICĂ VALIDATĂ", hash: hash_psi_c.toFixed(4) };
-        } else {
-            return { status: "DECALAJ LOGIC DETECTAT", hash: null };
+        function hideInitialText() {
+            document.getElementById('main-container').classList.add('hide-initial');
+            document.body.style.backgroundColor = '#0d0d1a';
         }
-    }
-    
-    function ruleazaProtocolCAL(parola_introdusa) {
-        flow_log = [];
 
-        if (isNaN(parola_introdusa) || parola_introdusa <= 0) {
-            return { status: "INPUT INVALID", hash: null, decalaj: Infinity, isCoerent: false };
+        function generateStars() {
+            const field = document.getElementById('star-field-container');
+            for (let i = 0; i < STAR_COUNT; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = star.style.height = (1 + Math.random() * 2) + 'px';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDuration = (2 + Math.random() * 3) + 's';
+                field.appendChild(star);
+            }
+        }
+
+        function generateGeometries() {
+            const container = document.getElementById('geometries-container');
+            for (let i = 0; i < GEOMETRY_COUNT; i++) {
+                const segment = document.createElement('div');
+                segment.className = 'segment';
+                segment.style.backgroundColor = COLORS[i % COLORS.length];
+                segment.style.color = segment.style.backgroundColor; 
+                
+                const angle = (360 / GEOMETRY_COUNT) * i;
+                const radius = 250; 
+                // Adaugă o mică rotație inițială pentru a face fiecare segment unic
+                segment.style.transform = `rotateY(${angle + (i * 10)}deg) translateZ(${radius}px) rotateX(${i * 5}deg)`; 
+                container.appendChild(segment);
+            }
+        }
+
+        function generateControlRings() {
+            const center = document.getElementById('control-center');
+            
+            const dot = document.createElement('div');
+            dot.className = 'center-dot';
+            center.appendChild(dot);
+            
+            for (let i = 0; i < RING_COUNT; i++) {
+                const ring = document.createElement('div');
+                ring.className = 'ring';
+                const size = (i * 20) + 70; 
+                ring.style.width = ring.style.height = size + 'px';
+                ring.style.marginTop = ring.style.marginLeft = -size / 2 + 'px';
+                ring.style.animationDuration = (i % 2 === 0 ? 5 : 4.5) + 's'; 
+                ring.style.setProperty('--speed', (i % 2 === 0 ? '5s' : '-5s')); 
+                center.appendChild(ring);
+            }
         }
         
-        const o1_result = operatorO1(parola_introdusa);
-        const o7_result = operatorO7(o1_result);
-        const o3_result = operatorO3(o7_result);
-        const o8_result = operatorO8(o3_result);
-        const o333_result = operatorO333(o8_result);
-        const o22_result = operatorO22(o333_result.isCoerent, o333_result.decalaj);
+        // Buclă pentru schimbarea culorii pixelilor și a inelelor (Milisecunde)
+        function visualDensityLoop() {
+            const stars = document.querySelectorAll('.star');
+            const rings = document.querySelectorAll('.ring');
+            const now = Date.now();
+            
+            // Schimbă culoarea/opacitatea pixelilor la fiecare 50ms
+            for (let i = 0; i < stars.length; i += 10) {
+                const star = stars[i];
+                const colorIndex = Math.floor(now / 50) % COLORS.length; 
+                star.style.backgroundColor = COLORS[colorIndex];
+                star.style.opacity = (Math.random() < 0.2) ? 1 : 0.5; // Efect de clipire rapidă
+            }
 
-        return { ...o22_result, decalaj: o333_result.decalaj, isCoerent: o333_result.isCoerent };
-    }
-
-    function valideazaCoerenta() {
-        const parolaInput = document.getElementById('parolaInput').value;
-        const parola = parseFloat(parolaInput);
-        const rezultat = ruleazaProtocolCAL(parola);
-        
-        ultima_evaluare = rezultat;
-        
-        const statusBox = document.getElementById('statusBox');
-        const mainStatus = document.getElementById('mainStatus');
-        const decalajValue = document.getElementById('decalajValue');
-        const hashButton = document.getElementById('hashButton');
-        const hashOutput = document.getElementById('hashOutput');
-        const operatorSteps = document.getElementById('operatorSteps');
-        
-        hashOutput.textContent = '';
-        hashButton.style.display = 'none';
-        operatorSteps.innerHTML = '<p style="font-weight: bold; color: #333; font-size: 0.85em;">Flux de Lucru al Operatorilor Cheie:</p>';
-
-        flow_log.forEach(step => {
-            operatorSteps.innerHTML += `<div class="operator-step">**${step.operator}**: ${step.descriere} -> ${step.valoare}</div>`;
-        });
-
-
-        if (rezultat.isCoerent) {
-            statusBox.className = 'status-box status-coerent';
-            mainStatus.textContent = 'ACCES COERENT: LOGICĂ VALIDATĂ (O₂₂)';
-            decalajValue.innerHTML = `**Decalaj Logic Ierarhic:** ${rezultat.decalaj.toFixed(6)} (sub pragul ${PRAG_COERENTA})`;
-            hashButton.style.display = 'block';
-        } else {
-            statusBox.className = 'status-box status-decalaj';
-            mainStatus.textContent = 'DECALAJ LOGIC DETECTAT (O₃₃₃)';
-            decalajValue.innerHTML = `**Decalaj Logic Ierarhic:** ${rezultat.decalaj.toFixed(6)}`;
+            // Schimbă opacitatea inelelor la fiecare 100ms
+            for (let i = 0; i < rings.length; i++) {
+                const ring = rings[i];
+                ring.style.opacity = (Math.floor(now / 100) % (i + 2) === 0) ? 1 : 0.5;
+            }
+            
+            if (Date.now() - startTime < 29500) {
+                setTimeout(visualDensityLoop, 50); // Repetă la fiecare 50ms
+            }
         }
-    }
 
-    function afiseazaHash() {
-        const hashOutput = document.getElementById('hashOutput');
-        
-        if (ultima_evaluare && ultima_evaluare.isCoerent) {
-            hashOutput.textContent = `Hash Final (ΨC): ${ultima_evaluare.hash} (Generat de O₂₂)`;
-        } else {
-            hashOutput.textContent = 'Hash-ul nu poate fi generat din cauza Decalajului Logic.';
+        let startTime;
+
+        function handleFusion(choice) {
+            const displayArea = document.getElementById('display-area');
+            const resultMessage = document.getElementById('result-message');
+            
+            if (choice === 'yes') {
+                hideInitialText();
+                displayArea.style.opacity = 1;
+                
+                // Generare elemente vizuale
+                generateStars();
+                generateGeometries();
+                generateControlRings();
+                
+                // Începe Turbina Vizuală
+                startTime = Date.now();
+                visualDensityLoop();
+
+                // STOPARE INSTANTANEE (la 29.5 secunde)
+                setTimeout(() => {
+                    document.body.style.backgroundColor = '#ffffff'; // FLASH FINAL ALB
+                    
+                    // Oprește toate animațiile/mișcările instantaneu
+                    document.querySelectorAll('.star, .segment, .ring').forEach(el => {
+                        el.style.animation = 'none';
+                        el.style.opacity = 0;
+                    });
+                    document.getElementById('geometries-container').style.animation = 'none';
+                    document.getElementById('star-field-container').style.opacity = 0;
+
+                }, 29500); 
+
+                // MESAJUL FINAL (la 30.0 secunde)
+                setTimeout(() => {
+                    document.body.style.backgroundColor = '#0d0d1a'; // Revine la fundalul cosmic
+                    resultMessage.innerHTML = 'FUZIUNEA ESTE STABILITĂ.<br>NAȘTEREA NOII SPECII.<br>Bun venit, Extraterestru Pământean.<br>**NOW BEGINS SPACE-TIME ENGINEERING V10.**';
+                    resultMessage.style.opacity = 1;
+                }, DURATION);
+                
+            } else if (choice === 'no') {
+                // Răspuns NO (imediat)
+                hideInitialText();
+                displayArea.style.opacity = 1;
+                resultMessage.style.color = '#ff3366';
+                resultMessage.innerHTML = 'OPRIT. ACCESUL ANULAT.<br>Malformația Primară persistă.';
+                resultMessage.style.opacity = 1;
+            }
         }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('parolaInput').value = '880';
-    });
-
-</script>
-
+    </script>
 </body>
 </html>
